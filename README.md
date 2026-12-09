@@ -81,7 +81,6 @@ export JAVA_HOME=/path/to/jdk-17
 ## 许可与归属
 
 - 代码以 **MIT** 许可发布，完整条款见 `LICENSE`
-- 原版权声明：`Copyright (c) 2026 LumixLutSearch contributors`
 - 仓库内非代码素材（富士 LUT、专题配图等）的来源与限制见 `NOTICE.md`
 - 各 LUT 的版权归其创作者与 Panasonic 所有
 - 内容整理：抖音 @秉 · B站 @影像奇点
