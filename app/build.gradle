@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.lumixlut.search'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.songying.lut"
+        minSdk 26
+        targetSdk 34
+        versionCode 4
+        versionName "1.3.0"
+
+        // 只留 arm64：FFmpeg 的 so 每个架构 8 MB 左右，全打进去会肥到没法看。
+        // 真要兼容 32 位老机器，这里补 armeabi-v7a 即可。
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // 用 debug 签名，方便直接侧载（本工具不打算上架）
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    // 对拍素材（std / vlog / sample / bars / gradient / teal，约 18 MB）放在仓库根的 fixtures/，
+    // 默认不参与构建 —— 免得打出来的包白胖 18 MB。要做 GL 滤镜对拍时加一个开关：
+    //   ./gradlew assembleDebug -PwithFixtures
+    sourceSets {
+        debug {
+            if (project.hasProperty('withFixtures')) {
+                assets.srcDirs += rootProject.file('fixtures')
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 不引 androidx，关掉多余检查
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// 唯一一个第三方依赖，只为了视频转码：
+//   ffmpeg-kit-min 是 LGPL v3，且【不带任何外部编解码器】——
+//   视频编解码全部走系统 MediaCodec，所以既没有 GPL 传染，
+//   也不会因为内置编码器把包撑大。POM 里零 dependencies，不牵 androidx。
+// 原 com.arthenica 那套 2025-04 归档了，这是社区维护的 continuation，API 完全一致。
+dependencies {
+    implementation 'dev.ffmpegkit-maintained:ffmpeg-kit-min:8.1.7'
+    // 这个 fork 的 POM 漏声明了运行时依赖，缺了它一加载就
+    // ClassNotFoundException: com.arthenica.smartexception.java.Exceptions
+    implementation 'com.arthenica:smart-exception-java:0.2.1'
+}

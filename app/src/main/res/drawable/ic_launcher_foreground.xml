@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  应用图标 · 前景层（自适应图标 foreground）。
+  「松影 LUT」：三层塔松 + 树干，浅薄荷色为主，树干用品牌青色 #00CDCD。
+  图形全部落在 108x108 中央约 66dp 的圆内，圆角 / 方圆 / 水滴等任何遮罩都裁不到主体。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 第一层（顶） -->
+    <path
+        android:pathData="M54,20 L41,44 L67,44 Z"
+        android:fillColor="#FFEAF6F0" />
+
+    <!-- 第二层 -->
+    <path
+        android:pathData="M54,33 L34,58 L74,58 Z"
+        android:fillColor="#FFDCEFE6" />
+
+    <!-- 第三层（底，最宽） -->
+    <path
+        android:pathData="M54,46 L31,71 L77,71 Z"
+        android:fillColor="#FFCFE9DD" />
+
+    <!-- 树干 -->
+    <path
+        android:pathData="M50,71 h8 v10 h-8 z"
+        android:fillColor="#FF00CDCD" />
+</vector>
