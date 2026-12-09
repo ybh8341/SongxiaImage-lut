@@ -3,6 +3,20 @@
 面向松下 LUMIX 相机的第三方 LUT 浏览、挑选与编辑工具。
 
 **非官方项目，与 Panasonic 无任何关联。** 目录数据来自 LUMIX Lab 公开接口，本仓库不打包、不分发任何来自官方接口的 LUT 文件。
+<p align="center">
+  <a href="https://github.com/ybh8341/SongxiaImage-lut/releases/latest/download/LUT-1.3.0.apk">
+    <img src="https://img.shields.io/badge/%E2%AC%87%20%E7%AB%8B%E5%8D%B3%E4%B8%8B%E8%BD%BD%20APK-v1.3.0%20%C2%B7%2023.4%20MiB-2E7D5B?style=for-the-badge&logo=android&logoColor=white" alt="下载 LUT-1.3.0.apk" height="44">
+  </a>
+</p>
+
+## ⬇ 下载
+
+| 版本 | 安装包 | 大小 | 适用 | 下载 |
+|---|---|---|---|---|
+| **1.3.0** | `LUT-1.3.0.apk` | 23.4 MiB | Android 8.0+ · arm64-v8a | **[⬇ 立即下载](https://github.com/ybh8341/SongxiaImage-lut/releases/latest/download/LUT-1.3.0.apk)**&#8203; |
+
+> 上面的按钮和表格里的链接都走 `releases/latest/download`，永远指向最新一版，发新版后无需再改 README。
+> 也可以在 [Releases 页面](https://github.com/ybh8341/SongxiaImage-lut/releases) 查看历史版本与更新说明。
 
 ---
 
